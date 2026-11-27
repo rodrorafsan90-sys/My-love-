@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f3;--fg:#5a1224;--heart:#e11d48;--card:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1a0a10;--fg:#ffe4ea;--heart:#fb4d78;--card:#2a121b}}
+:root[data-theme="dark"]{--bg:#1a0a10;--fg:#ffe4ea;--heart:#fb4d78;--card:#2a121b}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'Hind Siliguri',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#stage{padding:24px;max-width:480px;width:100%}
+.heart{font-size:120px;line-height:1;background:none;border:0;color:var(--heart);cursor:pointer;animation:beat 1.2s infinite;-webkit-tap-highlight-color:transparent}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.ily{font-family:'Dancing Script',cursive,serif;font-size:56px;color:var(--heart);background:none;border:0;cursor:pointer;animation:pop .5s}
+.msg{background:var(--card);border-radius:20px;padding:28px 24px;font-size:20px;line-height:1.7;box-shadow:0 8px 30px rgba(225,29,72,.18);animation:pop .5s;cursor:pointer}
+.hint{margin-top:18px;font-size:14px;opacity:.6}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.fl{position:fixed;bottom:-30px;color:var(--heart);opacity:.7;pointer-events:none;animation:up 3s linear forwards}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Edit these wishes and messages however you like
+var WISHES=[
+"You make every single day a little more beautiful. ❤️",
+"Your smile is my favorite thing in the whole world.",
+"No matter how far apart we are, my heart is always with you.",
+"Everything feels lovelier because you're in it. Stay happy, always.",
+"Every good feeling I have begins and ends with you.",
+"I have so many dreams with you in them. Just stay by my side, and we'll figure out the rest together.",
+"Sometimes I get upset, sometimes I sulk, but I love you the most, always. Never forget that."
+];
+var s=document.getElementById('stage'),step=0,last=-1;
+function floaties(){for(var i=0;i<12;i++){var e=document.createElement('div');e.className='fl';e.textContent='♥';e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*26)+'px';e.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(e);setTimeout(function(x){x.remove()},4500,e)}}
+function show(){
+  if(step===0){s.innerHTML='<button class="heart" aria-label="love">♥</button>';s.firstChild.onclick=function(){step=1;show();floaties()}}
+  else if(step===1){s.innerHTML='<button class="ily">I love you</button><div class="hint">Tap again</div>';s.firstChild.onclick=function(){step=2;show();floaties()}}
+  else{var i;do{i=Math.floor(Math.random()*WISHES.length)}while(i===last&&WISHES.length>1);last=i;
+    s.innerHTML='<div class="msg"></div><div class="hint">Tap for another ♥</div>';
+    var m=s.firstChild;m.textContent=WISHES[i];m.onclick=function(){show();floaties()}}
+}
+show();
+</script>
+</body>
+</html>
